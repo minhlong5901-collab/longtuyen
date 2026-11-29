@@ -1127,12 +1127,19 @@ function missedDaysFor(who){
   }
   return count;
 }
-// Số lượt nhớ của mỗi người = số ngày yêu nhau − số ngày quên bấm nhớ
+// Số ngày quên nhớ tính đến HIỆN TẠI: các ngày đã qua mà chưa bấm, cộng thêm hôm nay
+// nếu hôm nay chưa bấm (hôm nay chỉ được tính khi người đó thật sự bấm nhớ)
+function missedUntilNow(who){
+  let missed = missedDaysFor(who);
+  if(missCfg.startDay && dayKey(Date.now()) >= missCfg.startDay && !hasPressedToday(who)) missed += 1;
+  return missed;
+}
+// Số lượt nhớ của mỗi người = số ngày yêu nhau − số ngày chưa bấm nhớ (tăng đúng lúc bấm)
 function updateMissStats(){
   if(!currentUser) return;
   const total = getDaysTogether();
-  const mine = Math.max(0, total - missedDaysFor(currentUser));
-  const theirs = Math.max(0, total - missedDaysFor(otherOf(currentUser)));
+  const mine = Math.max(0, total - missedUntilNow(currentUser));
+  const theirs = Math.max(0, total - missedUntilNow(otherOf(currentUser)));
   document.getElementById('stat-mine').textContent = mine.toLocaleString('vi-VN');
   document.getElementById('stat-theirs').textContent = theirs.toLocaleString('vi-VN');
 }
