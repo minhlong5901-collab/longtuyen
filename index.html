@@ -232,50 +232,6 @@
   }
   .card-date{ font-size:.76rem; color:var(--plum-soft); margin-top:2px; }
   .card-body{ margin-top:8px; font-size:.92rem; line-height:1.5; white-space:pre-wrap; }
-  .card-mood{ font-size:1.3rem; }
-  .reaction-area{ margin-top:10px; position:relative; }
-  .reaction-summary{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .reaction-chip{
-    border:none; background:var(--paper); box-shadow:0 2px 6px -2px rgba(91,58,75,.25); border-radius:20px;
-    padding:3px 10px 3px 3px; line-height:1; display:flex; align-items:center; gap:5px; transition:transform .12s ease;
-  }
-  .reaction-chip:active{ transform:scale(.94); }
-  .reaction-chip.sel{ box-shadow:0 0 0 1.5px var(--rose-deep), 0 2px 6px -2px rgba(91,58,75,.25); }
-  .reaction-chip .r-badge{
-    width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-    font-size:.85rem; box-shadow:0 1px 3px rgba(0,0,0,.2);
-  }
-  .reaction-chip .rcount{ font-size:.72rem; font-weight:700; color:var(--plum-soft); }
-  .reaction-add-btn{
-    border:1.5px dashed var(--line); background:var(--paper); border-radius:50%;
-    width:30px; height:30px; font-size:1.15rem; font-weight:400; color:var(--plum-soft); line-height:1;
-    display:flex; align-items:center; justify-content:center;
-    transition:transform .12s ease, border-color .12s ease; touch-action:none; user-select:none;
-  }
-  .reaction-add-btn:active{ transform:scale(.9); border-color:var(--rose-deep); }
-  .reaction-picker{
-    display:none; position:absolute; bottom:calc(100% + 10px); left:0; gap:4px;
-    background:var(--paper); padding:8px 10px; border-radius:26px; box-shadow:0 10px 26px -8px rgba(91,58,75,.4);
-    z-index:5; align-items:flex-end;
-  }
-  .reaction-picker::after{
-    content:""; position:absolute; bottom:-6px; left:14px; width:12px; height:12px;
-    background:var(--paper); transform:rotate(45deg); border-radius:2px;
-  }
-  .reaction-picker.show{ display:flex; }
-  .reaction-pick-btn{
-    border:none; background:var(--rcolor, var(--rose)); width:36px; height:36px; border-radius:50%;
-    font-size:1.2rem; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 5px rgba(0,0,0,.18);
-    transform:scale(0); animation:reactionPop .28s cubic-bezier(.34,1.56,.64,1) forwards; transition:transform .12s ease, margin .12s ease;
-  }
-  .reaction-pick-btn.hover{ transform:scale(1.55) translateY(-6px); z-index:2; }
-  .reaction-pick-btn.picked{ box-shadow:0 0 0 2.5px var(--plum), 0 2px 5px rgba(0,0,0,.18); }
-  .reaction-pick-btn:nth-child(1){ animation-delay:.01s; }
-  .reaction-pick-btn:nth-child(2){ animation-delay:.04s; }
-  .reaction-pick-btn:nth-child(3){ animation-delay:.07s; }
-  .reaction-pick-btn:nth-child(4){ animation-delay:.10s; }
-  .reaction-pick-btn:nth-child(5){ animation-delay:.13s; }
-  @keyframes reactionPop{ from{ transform:scale(0); } to{ transform:scale(1); } }
   .del-x{ border:none; background:transparent; color:var(--plum-soft); font-size:.75rem; text-decoration:underline; padding:2px; margin-top:6px;}
 
   .empty{ text-align:center; color:var(--plum-soft); font-size:.9rem; padding:30px 10px; }
@@ -314,6 +270,24 @@
   .lightbox-btn{ background:rgba(255,255,255,.15); color:#fff; border:none; border-radius:14px; padding:10px 18px; font-size:.85rem; font-weight:700; display:flex; align-items:center; gap:6px; }
   .lightbox-caption{ color:#fff; text-align:center; font-size:.85rem; margin-top:12px; max-width:90%; opacity:.9; }
 
+  /* Chat */
+  .chat-list{ height:calc(100vh - 390px); height:calc(100dvh - 390px); min-height:220px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding:4px 2px; }
+  .msg{ max-width:80%; align-self:flex-start; }
+  .msg.me{ align-self:flex-end; text-align:right; }
+  .msg .bubble{ display:inline-block; text-align:left; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:8px 12px; font-size:.9rem; word-break:break-word; }
+  .msg.me .bubble{ background:var(--blush); }
+  .msg.sticker .bubble{ background:none; border:none; font-size:3rem; padding:0; }
+  .msg.fun .bubble{ border:2px dashed var(--rose-deep); font-weight:700; }
+  .msg .meta{ font-size:.68rem; color:var(--plum-soft); margin-top:2px; }
+  .msg .meta button{ border:none; background:none; color:inherit; font-size:.68rem; text-decoration:underline; }
+  .chat-strip{ display:flex; gap:8px; overflow-x:auto; padding:8px 0 0; }
+  .chat-strip button{ flex:none; border:1px solid var(--line); background:var(--paper); color:var(--plum); border-radius:999px; padding:6px 12px; font-size:.82rem; }
+  .chat-input{ display:flex; gap:8px; margin-top:10px; }
+  .chat-input input{ flex:1; min-width:0; border:1px solid var(--line); border-radius:999px; padding:10px 14px; font-size:16px; background:var(--paper); color:var(--plum); }
+  .chat-input button{ border:none; border-radius:999px; padding:0 18px; background:var(--rose-deep); color:#fff; font-weight:700; }
+  .shake{ animation:shake .5s ease 2; }
+  @keyframes shake{ 25%{ transform:translateX(-9px) rotate(-1deg); } 75%{ transform:translateX(9px) rotate(1deg); } }
+
   /* Milestone timeline */
   .timeline{ position:relative; padding-left:22px; }
   .timeline::before{ content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px; background:var(--rose); }
@@ -342,11 +316,6 @@
     width:100%; padding:11px 13px; border-radius:12px; border:1.5px solid var(--line); background:var(--paper); font-size:.92rem;
   }
   .field textarea{ min-height:90px; resize:vertical; }
-  .mood-row{ display:flex; gap:8px; flex-wrap:wrap; }
-  .mood-opt{
-    border:1.5px solid var(--line); background:var(--paper); border-radius:12px; padding:8px 10px; font-size:1.2rem;
-  }
-  .mood-opt.sel{ border-color:var(--rose-deep); background:var(--blush); }
   .modal-actions{ display:flex; gap:10px; margin-top:16px; }
   .btn-primary{ flex:1; border:none; background:var(--rose-deep); color:#fff; padding:12px; border-radius:14px; font-weight:700; }
   .btn-ghost{ flex:1; border:1.5px solid var(--line); background:transparent; color:var(--plum-soft); padding:12px; border-radius:14px; font-weight:600; }
@@ -481,13 +450,18 @@
 
     </section>
 
-    <!-- ---- Nhật ký ---- -->
-    <section class="view" id="view-diary">
+    <!-- ---- Tám chuyện ---- -->
+    <section class="view" id="view-chat">
       <div class="sec-head">
-        <h2>Nhật ký</h2>
-        <button class="add-btn" onclick="openDiaryModal()">+</button>
+        <h2>Tám chuyện 🤪</h2>
       </div>
-      <div id="diary-list"></div>
+      <div class="chat-list" id="chat-list"></div>
+      <div class="chat-strip" id="chat-fun"></div>
+      <div class="chat-strip" id="chat-stickers"></div>
+      <div class="chat-input">
+        <input id="chat-text" placeholder="Nói xấu gì đi..." maxlength="500" autocomplete="off" onkeydown="if(event.key==='Enter' && !event.isComposing) sendChatText()">
+        <button type="button" onclick="sendChatText()">Gửi</button>
+      </div>
     </section>
 
     <!-- ---- Album ảnh ---- -->
@@ -525,7 +499,7 @@
       <div class="card">
         <div class="field" style="margin-bottom:8px;">
           <label>Thông báo</label>
-          <div style="font-size:.82rem; color:var(--plum-soft);">Bật để nhận thông báo trên điện thoại này mỗi khi người kia thêm nhật ký, ảnh, hoặc cột mốc.</div>
+          <div style="font-size:.82rem; color:var(--plum-soft);">Bật để nhận thông báo trên điện thoại này mỗi khi người kia nhắn tin, thêm ảnh hoặc cột mốc.</div>
         </div>
         <button class="btn-primary" id="notify-btn" onclick="requestNotifyPermission()">🔔 Bật thông báo trên thiết bị này</button>
         <button class="btn-ghost" id="test-notify-btn" onclick="testSendNotification()" style="width:100%; margin-top:10px;">🧪 Gửi thử thông báo cho người kia</button>
@@ -535,7 +509,7 @@
 
     <nav class="tabbar">
       <button class="tab-btn active" data-view="home" onclick="showView('home')"><span class="ic">🏠</span>Trang chủ</button>
-      <button class="tab-btn" data-view="diary" onclick="showView('diary')"><span class="ic">📔</span>Nhật ký</button>
+      <button class="tab-btn" data-view="chat" onclick="showView('chat')"><span class="ic">💬</span>Tám chuyện</button>
       <button class="tab-btn" data-view="photos" onclick="showView('photos')"><span class="ic">📷</span>Ảnh</button>
       <button class="tab-btn" data-view="milestones" onclick="showView('milestones')"><span class="ic">📍</span>Kỷ niệm</button>
       <button class="tab-btn" data-view="settings" onclick="showView('settings')"><span class="ic">⚙️</span>Cài đặt</button>
@@ -544,28 +518,6 @@
 </div>
 
 <!-- ============ MODALS ============ -->
-<div class="modal-bg" id="diary-modal">
-  <div class="modal">
-    <h3>Viết nhật ký</h3>
-    <div class="field">
-      <label>Hôm nay tâm trạng thế nào?</label>
-      <div class="mood-row" id="mood-row"></div>
-    </div>
-    <div class="field">
-      <label>Ngày</label>
-      <input type="date" id="diary-date">
-    </div>
-    <div class="field">
-      <label>Bạn muốn viết gì?</label>
-      <textarea id="diary-text" placeholder="Hôm nay mình đã..."></textarea>
-    </div>
-    <div class="modal-actions">
-      <button class="btn-ghost" onclick="closeModal('diary-modal')">Huỷ</button>
-      <button class="btn-primary" onclick="saveDiary()">Lưu lại</button>
-    </div>
-  </div>
-</div>
-
 <div class="modal-bg" id="photo-modal">
   <div class="modal">
     <h3>Đăng ảnh mới</h3>
@@ -708,7 +660,7 @@
    ========================================================= */
 const CFG = window.APP_CONFIG;
 let db, currentUser = null, pendingWho = null;
-let diaryData = {}, milestoneData = {}, photoData = {}, notifData = {};
+let chatData = {}, milestoneData = {}, photoData = {}, notifData = {};
 
 // Ngày tính theo giờ Việt Nam (UTC+7) để app và máy chủ chốt ngày giống nhau
 const VN_OFFSET_MS = 7 * 3600 * 1000;
@@ -717,7 +669,6 @@ function dayLabel(key){ return key.slice(8,10) + '/' + key.slice(5,7); }
 function appBaseUrl(){ return location.origin + location.pathname.replace(/[^\/]*$/, ''); }
 let selectedFrame = 'none', pendingFile = null, pendingFileType = null;
 
-const MOODS = ["🥰","😊","🥲","😴","😤","🤒","🎉","💭"];
 
 function init(){
   try{
@@ -736,12 +687,6 @@ function init(){
   document.getElementById('name-nu').textContent = CFG.users.nu.name;
   document.getElementById('settings-startdate').value = CFG.startDate;
 
-  MOODS.forEach(m=>{
-    const b = document.createElement('button');
-    b.className='mood-opt'; b.type='button'; b.textContent=m;
-    b.onclick=()=>{ document.querySelectorAll('.mood-opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); b.dataset.sel='1';};
-    document.getElementById('mood-row').appendChild(b);
-  });
 
   const saved = localStorage.getItem('love_app_session');
   if(saved){ currentUser = saved; enterApp(); }
@@ -1016,7 +961,7 @@ function formatDate(d){
    ========================================================= */
 function attachListeners(){
   if(!db) return;
-  db.ref('diary').on('value', snap=>{ diaryData = snap.val()||{}; renderDiary(); });
+  db.ref('chat').limitToLast(200).on('value', snap=>{ chatData = snap.val()||{}; renderChat(); }, ()=>showToast('Chưa đọc được tin nhắn, kiểm tra quyền Firebase nhé'));
   db.ref('milestones').on('value', snap=>{ milestoneData = snap.val()||{}; renderMilestones(); });
   db.ref('photos').on('value', snap=>{ photoData = snap.val()||{}; renderPhotos(); });
   db.ref('notifications').on('value', snap=>{ notifData = snap.val()||{}; renderBell(); });
@@ -1215,155 +1160,67 @@ function removePhoto(id){
 }
 
 /* =========================================================
-   NHẬT KÝ
+   TÁM CHUYỆN
    ========================================================= */
-function openDiaryModal(){
-  document.getElementById('diary-date').value = new Date().toISOString().slice(0,10);
-  document.getElementById('diary-text').value='';
-  document.querySelectorAll('.mood-opt').forEach(x=>{x.classList.remove('sel'); delete x.dataset.sel;});
-  document.getElementById('diary-modal').classList.add('show');
-}
-function saveDiary(){
-  const text = document.getElementById('diary-text').value.trim();
-  const date = document.getElementById('diary-date').value;
-  const moodBtn = document.querySelector('.mood-opt.sel');
-  if(!text){ showToast('Bạn chưa viết gì cả'); return; }
-  const id = db.ref('diary').push().key;
-  db.ref('diary/'+id).set({
-    author: currentUser, date, mood: moodBtn?moodBtn.textContent:'💭', text, createdAt: Date.now()
-  });
-  closeModal('diary-modal');
-  showToast('Đã lưu vào nhật ký');
-  logActivity('📔', '📔 ' + CFG.users[currentUser].name + ' vừa viết nhật ký mới', 'Có 1 trang nhật ký mới, đọc ngay nào');
-}
-const REACTIONS = [
-  { emoji:'❤️', label:'Yêu thích', color:'linear-gradient(135deg,#FF8FA3,#E23A63)' },
-  { emoji:'😮', label:'Bất ngờ',   color:'linear-gradient(135deg,#FFD98A,#F5A623)' },
-  { emoji:'😆', label:'Haha',      color:'linear-gradient(135deg,#FFE79A,#F7C948)' },
-  { emoji:'😢', label:'Khóc',      color:'linear-gradient(135deg,#9AD0FF,#4C9AE8)' },
-  { emoji:'😡', label:'Phẫn nộ',   color:'linear-gradient(135deg,#FFA47D,#E8613D)' }
+const STICKERS = ['🤪','😂','🙄','😤','🥺','😘','🐷','🐸','💩','🍜','🧋','🔨'];
+const FUN_ACTIONS = [
+  { label:'👉 Chọc', lines:['chọc một phát cho bõ ghét 👉','chọc lét nè, cấm cười 🤭','gõ đầu cái cốc, tỉnh chưa? 🔨'] },
+  { label:'😤 Dỗi', lines:['đã dỗi. Vui lòng dỗ trong 5 phút 😤','không giận đâu. Giận thật đó 🙃','đang dỗi, giá chuộc là 1 ly trà sữa 🧋'] },
+  { label:'🍜 Đòi ăn', lines:['báo động: bụng đang biểu tình 🍜','dẫn đi ăn đi, không là ăn vạ đó 😋','đói quá, sắp gặm điện thoại rồi 📱'] },
+  { label:'🙇 Xin lỗi', lines:['xin lỗi, lần sau sẽ sai kiểu khác 🙇','em/anh biết lỗi rồi, tha đi mà 🥺','nộp đơn xin khoan hồng, kèm một cái ôm 🤗'] },
+  { label:'🐷 Khịa', lines:['ai dễ thương mà hay ngủ nướng ta? 🐷','người gì đâu đáng yêu... lúc đang ngủ 😴','nhìn gì, đọc tin nhắn cũng thấy ngố 🤓'] }
 ];
-function reactionColor(emoji){
-  const r = REACTIONS.find(x=>x.emoji===emoji);
-  return r ? r.color : 'var(--rose)';
+let chatSeen = null, lastChatPush = 0;
+function buildChatButtons(){
+  const add = (boxId, label, fn) => {
+    const b = document.createElement('button');
+    b.type='button'; b.textContent=label; b.onclick=fn;
+    document.getElementById(boxId).appendChild(b);
+  };
+  FUN_ACTIONS.forEach(a=> add('chat-fun', a.label, ()=> sendChat('fun', a.lines[Math.floor(Math.random()*a.lines.length)])));
+  STICKERS.forEach(x=> add('chat-stickers', x, ()=> sendChat('sticker', x)));
 }
-function renderReactionRow(entryId, reactions){
-  reactions = reactions || {}; // { userId: { "❤️": 3, "😆": 1, ... }, ... }
-  const totalFor = emoji => Object.values(reactions).reduce((sum,m)=> sum + ((m && m[emoji]) || 0), 0);
-  const mineFor = emoji => (reactions[currentUser] && reactions[currentUser][emoji]) || 0;
-  const used = REACTIONS.filter(r => totalFor(r.emoji) > 0);
-  const summary = used.map(r=>{
-    const count = totalFor(r.emoji);
-    const mine = mineFor(r.emoji) > 0;
-    return `<button type="button" class="reaction-chip ${mine?'sel':''}" title="${r.label} · bấm để +1" onclick="bumpReaction(event,'${entryId}','${r.emoji}')">
-      <span class="r-badge" style="background:${r.color}">${r.emoji}</span><span class="rcount">${count}</span>
-    </button>`;
-  }).join('');
-  const pickerId = 'reaction-picker-' + entryId;
-  const picker = REACTIONS.map(r=>
-    `<button type="button" class="reaction-pick-btn ${mineFor(r.emoji)>0?'picked':''}" data-emoji="${r.emoji}" title="${r.label}" style="--rcolor:${r.color}" onclick="bumpReaction(event,'${entryId}','${r.emoji}')">${r.emoji}</button>`
-  ).join('');
-  return `<div class="reaction-area">
-    <div class="reaction-summary">
-      ${summary}
-      <button type="button" class="reaction-add-btn"
-        onclick="toggleReactionPicker('${pickerId}')"
-        onpointerdown="startReactionHold(event,'${entryId}')"
-        onpointermove="moveReactionHold(event,'${entryId}')"
-        onpointerup="endReactionHold(event,'${entryId}')"
-        onpointercancel="endReactionHold(event,'${entryId}')"
-      >+</button>
-    </div>
-    <div class="reaction-picker" id="${pickerId}">${picker}</div>
-  </div>`;
+function sendChatText(){
+  const input = document.getElementById('chat-text');
+  const text = input.value.trim();
+  if(!text || !db) return;
+  input.value = '';
+  sendChat('text', text);
 }
-function closeAllReactionPickers(){
-  document.querySelectorAll('.reaction-picker.show').forEach(el=>el.classList.remove('show'));
+function sendChat(kind, text){
+  if(!db || !currentUser) return;
+  db.ref('chat').push({ who: currentUser, kind, text, ts: Date.now() })
+    .then(()=>{
+      // Gửi thông báo tối đa 1 lần mỗi phút để khỏi làm phiền
+      if(Date.now() - lastChatPush > 60000){
+        lastChatPush = Date.now();
+        sendPushToPartner('💬 ' + CFG.users[currentUser].name + ' vừa nhắn tin', text);
+      }
+    })
+    .catch(()=>showToast('Chưa gửi được, kiểm tra quyền Firebase nhé'));
 }
-function toggleReactionPicker(pickerId){
-  if(reactionHeld) return; // đã xử lý bằng nhấn-giữ rồi, bỏ qua sự kiện click đi kèm
-  const el = document.getElementById(pickerId);
-  const willOpen = !el.classList.contains('show');
-  closeAllReactionPickers();
-  if(willOpen) el.classList.add('show');
-}
-// ---- Nhấn giữ + kéo để chọn cảm xúc (mượt như Messenger); mỗi lần bấm/thả cộng dồn +1 ----
-let reactionHoldTimer = null, reactionDragMode = false, reactionHeld = false;
-function startReactionHold(e, entryId){
-  reactionHeld = false;
-  clearTimeout(reactionHoldTimer);
-  reactionHoldTimer = setTimeout(()=>{
-    reactionHeld = true;
-    reactionDragMode = true;
-    const pickerId = 'reaction-picker-'+entryId;
-    closeAllReactionPickers();
-    document.getElementById(pickerId).classList.add('show');
-    if(navigator.vibrate) navigator.vibrate(8);
-    try{ e.target.setPointerCapture(e.pointerId); }catch(err){}
-  }, 260);
-}
-function moveReactionHold(e, entryId){
-  if(!reactionDragMode) return;
-  const picker = document.getElementById('reaction-picker-'+entryId);
-  if(!picker || !picker.classList.contains('show')) return;
-  const el = document.elementFromPoint(e.clientX, e.clientY);
-  const btn = el ? el.closest('.reaction-pick-btn') : null;
-  picker.querySelectorAll('.reaction-pick-btn').forEach(b=>b.classList.toggle('hover', b===btn));
-}
-function endReactionHold(e, entryId){
-  clearTimeout(reactionHoldTimer);
-  if(reactionDragMode){
-    const picker = document.getElementById('reaction-picker-'+entryId);
-    const hovered = picker ? picker.querySelector('.reaction-pick-btn.hover') : null;
-    if(hovered){ bumpReaction({target: hovered}, entryId, hovered.dataset.emoji); }
-    closeAllReactionPickers(); // kéo-thả xong thì đóng lại, giống Messenger
-    reactionDragMode = false;
+function renderChat(){
+  const list = document.getElementById('chat-list');
+  const entries = Object.entries(chatData).sort((a,b)=>a[1].ts-b[1].ts);
+  if(entries.length===0){
+    list.innerHTML = '<div class="empty">Im ắng quá... ai nhắn trước là người đó mê hơn 🤭</div>';
+  }else{
+    list.innerHTML = entries.map(([id,m])=>{
+      const u = CFG.users[m.who]; if(!u) return '';
+      const mine = m.who===currentUser;
+      const time = new Date(m.ts).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+      return `<div class="msg ${mine?'me':''} ${m.kind==='sticker'?'sticker':m.kind==='fun'?'fun':''}">
+        <div class="bubble">${escapeHtml(String(m.text||''))}</div>
+        <div class="meta">${u.emoji} ${u.name} · ${time}${mine?` <button type="button" onclick="removeItem('chat','${id}')">Xoá</button>`:''}</div>
+      </div>`;
+    }).join('');
   }
-  setTimeout(()=>{ reactionHeld = false; }, 50); // tránh click ảo bắn ra ngay sau khi nhả tay
-}
-document.addEventListener('click', e=>{
-  if(!e.target.closest('.reaction-area')) closeAllReactionPickers();
-});
-// Mỗi lần bấm (hoặc kéo-thả) vào 1 icon: cộng dồn thêm 1 cho icon đó — bấm liên tục để tăng số
-function bumpReaction(e, id, emoji){
-  if(!db) return;
-  const key = emojiToKey(emoji);
-  db.ref('diary/'+id+'/reactions/'+currentUser+'/'+key).transaction(cur => (cur||0) + 1);
-  spawnReactionPop(e, emoji);
-}
-function spawnReactionPop(e, emoji){
-  if(!e || !e.target) return;
-  const rect = e.target.getBoundingClientRect();
-  const el = document.createElement('div');
-  el.className = 'heart-pop';
-  el.textContent = emoji;
-  el.style.left = (rect.left + rect.width/2 - 10) + 'px';
-  el.style.top = rect.top + 'px';
-  document.body.appendChild(el);
-  setTimeout(()=>el.remove(), 1200);
-}
-function emojiToKey(emoji){
-  // Firebase không cho phép '.', '#', '$', '[', ']', '/' trong key — emoji thường không dính,
-  // nhưng đề phòng vẫn lọc bỏ để chắc chắn an toàn.
-  return emoji.replace(/[.#$\[\]/]/g, '');
-}
-function renderDiary(){
-  const list = document.getElementById('diary-list');
-  const entries = Object.entries(diaryData).sort((a,b)=>b[1].createdAt-a[1].createdAt);
-  if(entries.length===0){ list.innerHTML='<div class="empty">Chưa có trang nhật ký nào. Viết trang đầu tiên nhé 📔</div>'; return; }
-  list.innerHTML = entries.map(([id,v])=>{
-    const u = CFG.users[v.author];
-    return `<div class="card">
-      <div class="card-top">
-        <div><span class="badge" style="background:${u.color}">${u.emoji} ${u.name}</span></div>
-        <div class="card-mood">${v.mood}</div>
-      </div>
-      <div class="card-date">${formatDate(v.date)}</div>
-      <div class="card-body">${escapeHtml(v.text)}</div>
-      ${renderReactionRow(id, v.reactions)}
-      ${v.author===currentUser?`<button class="del-x" onclick="removeItem('diary','${id}')">Xoá</button>`:''}
-    </div>`;
-  }).join('');
+  // Rung màn hình khi người kia vừa bấm nút trêu
+  if(chatSeen && entries.some(([id,m])=>!chatSeen.has(id) && m.kind==='fun' && m.who!==currentUser)){
+    list.classList.remove('shake'); void list.offsetWidth; list.classList.add('shake');
+  }
+  chatSeen = new Set(entries.map(e=>e[0]));
+  list.scrollTop = list.scrollHeight;
 }
 
 /* =========================================================
@@ -1445,11 +1302,13 @@ function showView(v){
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
   document.getElementById('view-'+v).classList.add('active');
   document.querySelectorAll('.tab-btn').forEach(el=>el.classList.toggle('active', el.dataset.view===v));
+  if(v==='chat'){ const l=document.getElementById('chat-list'); l.scrollTop=l.scrollHeight; }
 }
 function saveSettings(){
   showToast('Đã lưu (đổi ngày yêu nhau trong file cấu hình để áp dụng cho cả hai người)');
 }
 
+buildChatButtons();
 init();
 </script>
 </body>
