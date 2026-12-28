@@ -180,7 +180,7 @@
     border:1px solid var(--line); position:relative; overflow:hidden;
   }
   .hero-card::after{
-    content:"♡"; position:absolute; right:-10px; bottom:-24px; font-size:120px; color:var(--rose); opacity:.35;
+    content:"❤️"; position:absolute; right:-10px; bottom:-24px; font-size:120px; color:var(--rose); opacity:.35;
   }
   .hero-days{ font-size:3.4rem; font-weight:600; color:var(--rose-deep); line-height:1; position:relative; z-index:1;}
   .hero-label{ margin-top:4px; color:var(--plum-soft); font-size:.92rem; position:relative; z-index:1;}
@@ -285,6 +285,13 @@
   .chat-input{ display:flex; gap:8px; margin-top:10px; }
   .chat-input input{ flex:1; min-width:0; border:1px solid var(--line); border-radius:999px; padding:10px 14px; font-size:16px; background:var(--paper); color:var(--plum); }
   .chat-input button{ border:none; border-radius:999px; padding:0 18px; background:var(--rose-deep); color:#fff; font-weight:700; }
+  .chat-input .chat-media{ padding:0; width:42px; flex:none; background:var(--blush); font-size:1.15rem; }
+  .chat-input .chat-media.rec{ background:#E51B2E; color:#fff; }
+  .chat-input button:disabled{ opacity:.5; }
+  .chat-status{ display:none; align-items:center; justify-content:space-between; font-size:.8rem; color:var(--plum-soft); margin-top:8px; }
+  .chat-status button{ border:none; background:none; color:var(--plum); text-decoration:underline; }
+  .msg img{ display:block; max-width:220px; width:100%; border-radius:12px; }
+  .msg audio{ display:block; width:220px; max-width:100%; }
   .shake{ animation:shake .5s ease 2; }
   @keyframes shake{ 25%{ transform:translateX(-9px) rotate(-1deg); } 75%{ transform:translateX(9px) rotate(1deg); } }
 
@@ -384,7 +391,7 @@
 
   <!-- ================= LOGIN ================= -->
   <div id="login-screen">
-    <div class="login-mark">✧ nhật ký của chúng mình ✧</div>
+    <div class="login-mark">❤️ nhật ký của chúng mình ❤️</div>
     <h1 class="login-title" id="login-title-text">Chuyện của chúng mình</h1>
     <p class="login-sub">Chọn xem bạn là ai để bắt đầu nhé</p>
     <div class="who-row">
@@ -453,12 +460,19 @@
     <!-- ---- Tám chuyện ---- -->
     <section class="view" id="view-chat">
       <div class="sec-head">
-        <h2>Tám chuyện 🤪</h2>
+        <h2>Tám chuyện ❤️</h2>
       </div>
       <div class="chat-list" id="chat-list"></div>
       <div class="chat-strip" id="chat-fun"></div>
       <div class="chat-strip" id="chat-stickers"></div>
+      <div class="chat-status" id="chat-status">
+        <span id="chat-status-text"></span>
+        <button type="button" id="chat-cancel" onclick="stopRecording(false)">Huỷ</button>
+      </div>
       <div class="chat-input">
+        <input type="file" id="chat-image" accept="image/*" style="display:none" onchange="sendChatImage(this)">
+        <button type="button" class="chat-media" id="chat-image-btn" aria-label="Gửi ảnh" onclick="document.getElementById('chat-image').click()">📷</button>
+        <button type="button" class="chat-media" id="chat-mic-btn" aria-label="Ghi âm" onclick="toggleRecording()">🎤</button>
         <input id="chat-text" placeholder="Nói xấu gì đi..." maxlength="500" autocomplete="off" onkeydown="if(event.key==='Enter' && !event.isComposing) sendChatText()">
         <button type="button" onclick="sendChatText()">Gửi</button>
       </div>
@@ -509,7 +523,7 @@
 
     <nav class="tabbar">
       <button class="tab-btn active" data-view="home" onclick="showView('home')"><span class="ic">🏠</span>Trang chủ</button>
-      <button class="tab-btn" data-view="chat" onclick="showView('chat')"><span class="ic">💬</span>Tám chuyện</button>
+      <button class="tab-btn" data-view="chat" onclick="showView('chat')"><span class="ic">❤️</span>Tám chuyện</button>
       <button class="tab-btn" data-view="photos" onclick="showView('photos')"><span class="ic">📷</span>Ảnh</button>
       <button class="tab-btn" data-view="milestones" onclick="showView('milestones')"><span class="ic">📍</span>Kỷ niệm</button>
       <button class="tab-btn" data-view="settings" onclick="showView('settings')"><span class="ic">⚙️</span>Cài đặt</button>
@@ -626,7 +640,7 @@
 <div class="a2hs-overlay" id="a2hs-overlay">
   <div class="a2hs-card">
     <button class="a2hs-close" onclick="dismissA2HS()">✕</button>
-    <div class="a2hs-icon">💕</div>
+    <div class="a2hs-icon">❤️</div>
     <h3>Thêm app vào Màn hình chính</h3>
     <p>Để mở nhanh như 1 app thật và nhận đủ thông báo, làm theo 2 bước sau nhé:</p>
     <div class="a2hs-step">
@@ -755,6 +769,7 @@ function enterApp(){
   const greet = hr<11 ? 'Chào buổi sáng,' : hr<18 ? 'Chào buổi chiều,' : 'Chào buổi tối,';
   document.getElementById('greet-text').textContent = greet + ' ' + me.name;
   document.getElementById('settings-myname').value = me.name;
+  buildChatButtons();
 
   computeDaysTogether();
   attachListeners();
@@ -1163,22 +1178,30 @@ function removePhoto(id){
    TÁM CHUYỆN
    ========================================================= */
 const STICKERS = ['🤪','😂','🙄','😤','🥺','😘','🐷','🐸','💩','🍜','🧋','🔨'];
-const FUN_ACTIONS = [
-  { label:'👉 Chọc', lines:['chọc một phát cho bõ ghét 👉','chọc lét nè, cấm cười 🤭','gõ đầu cái cốc, tỉnh chưa? 🔨'] },
-  { label:'😤 Dỗi', lines:['đã dỗi. Vui lòng dỗ trong 5 phút 😤','không giận đâu. Giận thật đó 🙃','đang dỗi, giá chuộc là 1 ly trà sữa 🧋'] },
-  { label:'🍜 Đòi ăn', lines:['báo động: bụng đang biểu tình 🍜','dẫn đi ăn đi, không là ăn vạ đó 😋','đói quá, sắp gặm điện thoại rồi 📱'] },
-  { label:'🙇 Xin lỗi', lines:['xin lỗi, lần sau sẽ sai kiểu khác 🙇','em/anh biết lỗi rồi, tha đi mà 🥺','nộp đơn xin khoan hồng, kèm một cái ôm 🤗'] },
-  { label:'🐷 Khịa', lines:['ai dễ thương mà hay ngủ nướng ta? 🐷','người gì đâu đáng yêu... lúc đang ngủ 😴','nhìn gì, đọc tin nhắn cũng thấy ngố 🤓'] }
-];
+// Nút bấm nhanh: mỗi bên thấy câu xưng hô riêng (nam = Anh, nu = Em)
+function quickPhrases(){
+  const isAnh = currentUser === 'nam';
+  return [
+    isAnh ? 'Yêu em ❤️' : 'Yêu anh ❤️',
+    'Nhớ người yêu 🥺',
+    'Mệt quá người yêu ơi 😮‍💨',
+    'Ngủ ngoan nha người yêu 😴',
+    isAnh ? 'Ngoan anh thương 🤗' : 'Ngoan em thương 🤗'
+  ];
+}
 let chatSeen = null, lastChatPush = 0;
 function buildChatButtons(){
-  const add = (boxId, label, fn) => {
-    const b = document.createElement('button');
-    b.type='button'; b.textContent=label; b.onclick=fn;
-    document.getElementById(boxId).appendChild(b);
+  const fill = (boxId, labels, kind) => {
+    const box = document.getElementById(boxId);
+    box.innerHTML = '';
+    labels.forEach(label=>{
+      const b = document.createElement('button');
+      b.type='button'; b.textContent=label; b.onclick=()=>sendChat(kind, label);
+      box.appendChild(b);
+    });
   };
-  FUN_ACTIONS.forEach(a=> add('chat-fun', a.label, ()=> sendChat('fun', a.lines[Math.floor(Math.random()*a.lines.length)])));
-  STICKERS.forEach(x=> add('chat-stickers', x, ()=> sendChat('sticker', x)));
+  fill('chat-fun', quickPhrases(), 'fun');
+  fill('chat-stickers', STICKERS, 'sticker');
 }
 function sendChatText(){
   const input = document.getElementById('chat-text');
@@ -1187,17 +1210,102 @@ function sendChatText(){
   input.value = '';
   sendChat('text', text);
 }
-function sendChat(kind, text){
+function sendChat(kind, text, url){
   if(!db || !currentUser) return;
-  db.ref('chat').push({ who: currentUser, kind, text, ts: Date.now() })
+  db.ref('chat').push({ who: currentUser, kind, text, url: url || null, ts: Date.now() })
     .then(()=>{
       // Gửi thông báo tối đa 1 lần mỗi phút để khỏi làm phiền
       if(Date.now() - lastChatPush > 60000){
         lastChatPush = Date.now();
-        sendPushToPartner('💬 ' + CFG.users[currentUser].name + ' vừa nhắn tin', text);
+        sendPushToPartner('❤️ ' + CFG.users[currentUser].name + ' vừa nhắn tin', text);
       }
     })
     .catch(()=>showToast('Chưa gửi được, kiểm tra quyền Firebase nhé'));
+}
+function setChatStatus(text, canCancel){
+  document.getElementById('chat-status').style.display = text ? 'flex' : 'none';
+  document.getElementById('chat-status-text').textContent = text;
+  document.getElementById('chat-cancel').style.display = canCancel ? 'inline' : 'none';
+}
+function setMediaBusy(busy){
+  document.getElementById('chat-image-btn').disabled = busy;
+  document.getElementById('chat-mic-btn').disabled = busy;
+}
+async function sendChatImage(input){
+  const file = input.files[0];
+  input.value = '';
+  if(!file || !db) return;
+  setMediaBusy(true);
+  setChatStatus('Đang gửi ảnh...');
+  try{
+    const blob = await compressImage(file, 1600, 0.78);
+    const res = await uploadToCloudinary(blob, 'chat.jpg');
+    sendChat('image', '📷 Ảnh', res.secure_url);
+  }catch(err){ console.error(err); showToast('Chưa gửi được ảnh, thử lại nhé'); }
+  setChatStatus(''); setMediaBusy(false);
+}
+let recorder = null, recTimer = null, recKeep = false, recStarting = false;
+async function toggleRecording(){
+  if(recorder){ stopRecording(true); return; }
+  if(recStarting || !db) return;
+  if(!navigator.mediaDevices || !window.MediaRecorder){ showToast('Máy này chưa hỗ trợ ghi âm'); return; }
+  recStarting = true;
+  let stream;
+  try{ stream = await navigator.mediaDevices.getUserMedia({ audio:true }); }
+  catch(err){ recStarting = false; showToast('Bạn cần cho phép dùng micro nhé'); return; }
+  const chunks = [];
+  try{
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = e=>{ if(e.data.size) chunks.push(e.data); };
+    recorder.onstop = async ()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      clearInterval(recTimer);
+      const type = recorder.mimeType || 'audio/webm';
+      recorder = null;
+      const btn = document.getElementById('chat-mic-btn');
+      btn.classList.remove('rec'); btn.textContent = '🎤';
+      document.getElementById('chat-image-btn').disabled = false;
+      if(!recKeep || !chunks.length){ setChatStatus(''); return; }
+      setMediaBusy(true);
+      setChatStatus('Đang gửi ghi âm...');
+      try{
+        const res = await uploadToCloudinary(new Blob(chunks, {type}), type.includes('mp4') ? 'voice.m4a' : 'voice.webm');
+        // Đổi đuôi sang .mp3 để Cloudinary chuyển định dạng, máy nào cũng nghe được
+        sendChat('audio', '🎤 Tin nhắn thoại', res.secure_url.replace(/\.\w+$/, '.mp3'));
+      }catch(err){ console.error(err); showToast('Chưa gửi được ghi âm, thử lại nhé'); }
+      setChatStatus(''); setMediaBusy(false);
+    };
+    recorder.start();
+  }catch(err){
+    console.error(err);
+    stream.getTracks().forEach(t=>t.stop());
+    recorder = null; recStarting = false;
+    showToast('Chưa ghi âm được, thử lại nhé');
+    return;
+  }
+  recStarting = false;
+  const btn = document.getElementById('chat-mic-btn');
+  btn.classList.add('rec'); btn.textContent = '⏹';
+  document.getElementById('chat-image-btn').disabled = true;
+  let sec = 0;
+  setChatStatus('Đang ghi âm 0s, bấm ⏹ để gửi', true);
+  recTimer = setInterval(()=>{
+    sec++;
+    setChatStatus('Đang ghi âm ' + sec + 's, bấm ⏹ để gửi', true);
+    if(sec >= 120) stopRecording(true); // tối đa 2 phút
+  }, 1000);
+}
+function stopRecording(keep){
+  if(!recorder || recorder.state==='inactive') return;
+  recKeep = keep;
+  recorder.stop();
+}
+function chatBody(m){
+  const url = String(m.url || '');
+  const safe = url.startsWith('https://res.cloudinary.com/') && !/["'<>\s]/.test(url);
+  if(m.kind==='image' && safe) return `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="Ảnh" onload="const l=document.getElementById('chat-list'); l.scrollTop=l.scrollHeight;"></a>`;
+  if(m.kind==='audio' && safe) return `<audio controls preload="metadata" src="${url}"></audio>`;
+  return escapeHtml(String(m.text||''));
 }
 function renderChat(){
   const list = document.getElementById('chat-list');
@@ -1210,12 +1318,12 @@ function renderChat(){
       const mine = m.who===currentUser;
       const time = new Date(m.ts).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
       return `<div class="msg ${mine?'me':''} ${m.kind==='sticker'?'sticker':m.kind==='fun'?'fun':''}">
-        <div class="bubble">${escapeHtml(String(m.text||''))}</div>
+        <div class="bubble">${chatBody(m)}</div>
         <div class="meta">${u.emoji} ${u.name} · ${time}${mine?` <button type="button" onclick="removeItem('chat','${id}')">Xoá</button>`:''}</div>
       </div>`;
     }).join('');
   }
-  // Rung màn hình khi người kia vừa bấm nút trêu
+  // Rung khung chat khi người kia vừa bấm nút nhanh
   if(chatSeen && entries.some(([id,m])=>!chatSeen.has(id) && m.kind==='fun' && m.who!==currentUser)){
     list.classList.remove('shake'); void list.offsetWidth; list.classList.add('shake');
   }
@@ -1308,7 +1416,6 @@ function saveSettings(){
   showToast('Đã lưu (đổi ngày yêu nhau trong file cấu hình để áp dụng cho cả hai người)');
 }
 
-buildChatButtons();
 init();
 </script>
 </body>
