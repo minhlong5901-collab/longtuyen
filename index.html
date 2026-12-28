@@ -321,7 +321,6 @@
   .tl-item::before{ content:""; position:absolute; left:-22px; top:4px; width:10px; height:10px; border-radius:50%; background:var(--rose-deep); }
   .tl-title{ font-weight:700; font-size:.98rem; }
   .tl-date{ font-size:.78rem; color:var(--plum-soft); }
-  .tl-note{ font-size:.86rem; margin-top:3px; color:var(--plum); }
   .tl-days{ font-size:.74rem; color:var(--gold); font-weight:700; }
 
   /* Notes */
@@ -631,10 +630,6 @@
         <option value="yes">Có — nhắc mỗi năm</option>
         <option value="no">Không — chỉ một lần</option>
       </select>
-    </div>
-    <div class="field">
-      <label>Ghi chú (không bắt buộc)</label>
-      <textarea id="ms-note" placeholder="Kỷ niệm nhỏ về ngày này..."></textarea>
     </div>
     <div class="modal-actions">
       <button class="btn-ghost" onclick="closeModal('milestone-modal')">Huỷ</button>
@@ -1377,7 +1372,6 @@ function renderDiary(){
 function openMilestoneModal(){
   document.getElementById('ms-title').value='';
   document.getElementById('ms-date').value='';
-  document.getElementById('ms-note').value='';
   document.getElementById('ms-repeat').value='yes';
   document.getElementById('milestone-modal').classList.add('show');
 }
@@ -1388,7 +1382,7 @@ function saveMilestone(){
   const id = db.ref('milestones').push().key;
   db.ref('milestones/'+id).set({
     title, date, repeat: document.getElementById('ms-repeat').value,
-    note: document.getElementById('ms-note').value.trim(), createdBy: currentUser, createdAt: Date.now()
+    createdBy: currentUser, createdAt: Date.now()
   });
   closeModal('milestone-modal');
   showToast('Đã thêm cột mốc mới');
@@ -1413,7 +1407,6 @@ function renderMilestones(){
     return `<div class="tl-item">
       <div class="tl-title">${escapeHtml(v.title)} ${v.repeat==='yes' && years>=1 ? `<span class="tl-days">· năm thứ ${years+1}</span>`:''}</div>
       <div class="tl-date">${formatDate(v.date)}</div>
-      ${v.note?`<div class="tl-note">${escapeHtml(v.note)}</div>`:''}
       <button class="del-x" onclick="removeItem('milestones','${v.id}')">Xoá</button>
     </div>`;
   }).join('');
